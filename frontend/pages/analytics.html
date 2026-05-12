@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MindBloom | Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Base: Midnight Blue consistent with Dashboard */
+        body { 
+            background: #0a0f1d; 
+            color: #f8fafc; 
+            overflow-x: hidden; 
+            font-family: 'Inter', sans-serif; 
+            margin: 0;
+        }
+        
+        .glass { 
+            background: rgba(20, 27, 45, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+        }
+
+        .blob { position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(100px); opacity: 0.15; z-index: -1; }
+        .blob1 { background: #6366f1; top: -5%; left: -5%; }
+        .blob2 { background: #f472b6; bottom: -5%; right: -5%; }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #a5b4fc, #22d3ee, #f472b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 md:p-10">
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <div class="glass rounded-[40px] p-8 md:p-12 w-full max-w-4xl shadow-2xl">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-black gradient-text tracking-tight">
+                    Analytics
+                </h1>
+                <p class="text-slate-400 mt-2 font-medium">Visualizing your emotional growth.</p>
+            </div>
+
+            <a href="./dashboard.html" 
+               class="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-8 py-3 rounded-2xl transition duration-300 font-semibold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                </svg>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="relative flex flex-col items-center">
+            <div class="w-full max-w-[400px] h-[400px] relative">
+                <canvas id="chart"></canvas>
+            </div>
+            
+            <div id="statsSummary" class="grid grid-cols-3 gap-4 w-full mt-12 text-center">
+                </div>
+        </div>
+
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "./login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:5000/api/affirmations", {
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch data");
+        }
+
+        const data = await response.json();
+
+        const happy = data.filter(a => a.mood === "Happy").length;
+        const motivated = data.filter(a => a.mood === "Motivated").length;
+        const calm = data.filter(a => a.mood === "Calm").length;
+
+        // SUMMARY
+        document.getElementById("statsSummary").innerHTML = `
+            <div class="p-4 rounded-2xl bg-white/5">
+                <p class="text-indigo-400 text-xl font-bold">${happy}</p>
+                <p>Happy</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5">
+                <p class="text-cyan-400 text-xl font-bold">${motivated}</p>
+                <p>Motivated</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5">
+                <p class="text-pink-400 text-xl font-bold">${calm}</p>
+                <p>Calm</p>
+            </div>
+        `;
+
+        // CHART FIX
+        const ctx = document.getElementById("chart");
+
+        new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: ["Happy", "Motivated", "Calm"],
+                datasets: [{
+                    data: [happy, motivated, calm],
+                    backgroundColor: ["#6366f1", "#22d3ee", "#f472b6"]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            color: "#fff"
+                        }
+                    }
+                }
+            }
+        });
+
+    } catch (err) {
+        console.error("Analytics Error:", err);
+    }
+});
+</script>
+</body>
+</html>

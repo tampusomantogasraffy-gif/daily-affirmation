@@ -1,0 +1,69 @@
+{
+  "users": [
+    {
+      "username": "haha",
+      "email": "haha@m.com",
+      "password": "$2b$10$YG47z1VErjFhByj34h1P5ulk1L7utg6VYcuOsXgQuQSpA108ga1Fm",
+      "id": "qabA3sH5my4"
+    },
+    {
+      "username": "ian",
+      "email": "ian@gm.com",
+      "password": "$2b$10$L7F0PBPpG9/geagjFlbx..MKcXOnPcwnseVSmejXES2CWE5J/hggO",
+      "id": "qXbLn6ZdpFQ"
+    },
+    {
+      "username": "bunsoy",
+      "email": "bunsoymantogtampuso@gamil.com",
+      "password": "$2b$10$ET42smhOs9KdJ1oncQXXU.L5kRIW0eAowgN6wTin7hi0AcXPYcZVC",
+      "id": "kTkvMQu1D8k"
+    },
+    {
+      "username": "bunsoy",
+      "email": "manntogbunsoy@gamil.com",
+      "password": "$2b$10$azNTdOK6Bcx6p.vWsqWdBO3ZQVO5QVwYXkOPtbP4usdbs.yGJCS0m",
+      "id": "Np0z1aIY6qA"
+    },
+    {
+      "username": "soysoy",
+      "email": "mantogasraffytampuso@gmail.com",
+      "password": "$2b$10$ZS7XxTHmKCrt1MmJ.Fote.QdsoZnfMg24ao9icIyKnO6odu45rZqO",
+      "id": "Bh1pk1WJbTs"
+    },
+    {
+      "username": "soysoy",
+      "email": "soysoy@gmail.com",
+      "password": "$2b$10$0tvUy8jQzkQSN5Tl.mFxmOCF13lY3pes55S8544TzjRnXRJDDWbwa",
+      "id": "8VC6rv0-T-Q"
+    },
+    {
+      "username": "roland",
+      "email": "rolangmantog@gmail.com",
+      "password": "$2b$10$S95xo/yTvguV5CLgWRsMBeADKaRw.ifzplLrqXvlPokJn/KDqml4e",
+      "id": "-KpvrmRhJIA"
+    },
+    {
+      "username": "jiemark",
+      "email": "jiemark@gmail.com",
+      "password": "$2b$10$p6ZryK4VyvlJ5TQexfeBZuN5HzMdovUw/zgCOqZ3w1d5O0z6FhQAK",
+      "id": "BHXt86tl_Zw"
+    }
+  ],
+  "affirmations": [
+    {
+      "text": "haha",
+      "mood": "Happy",
+      "userId": "qabA3sH5my4",
+      "createdAt": "2026-05-08T09:29:26.516Z",
+      "id": "6rcRV7HmZPI"
+    },
+    {
+      "text": "rhrthsthjsr",
+      "mood": "Happy",
+      "userId": "qXbLn6ZdpFQ",
+      "createdAt": "2026-05-08T09:39:58.465Z",
+      "id": "QjezT5KQSNU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

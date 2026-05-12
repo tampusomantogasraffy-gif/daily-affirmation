@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login | MindBloom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0f172a; color: white; overflow: hidden; font-family: sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .blob { position: absolute; width: 400px; height: 400px; border-radius: 50%; filter: blur(80px); opacity: 0.2; z-index: -1; animation: float 10s infinite alternate; }
+        .blob1 { background: #06b6d4; top: -10%; right: -10%; }
+        .blob2 { background: #7c3aed; bottom: -10%; left: -10%; animation-delay: 2s; }
+        @keyframes float { from { transform: translate(0,0); } to { transform: translate(-30px, -50px); } }
+        .gradient-text { background: linear-gradient(90deg, #06b6d4, #7c3aed); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen relative px-4">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <div class="glass p-8 md:p-10 rounded-[40px] w-full max-w-[420px] shadow-2xl text-center">
+        <h1 class="text-4xl font-bold gradient-text mb-2">Welcome Back</h1>
+        <p class="text-slate-400 mb-8">Continue your blooming journey.</p>
+
+        <form id="loginForm" class="space-y-4 text-left">
+            <input type="email" id="email" placeholder="Email Address" required 
+                class="w-full p-4 rounded-2xl bg-slate-900/50 border border-slate-700 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" />
+            
+            <input type="password" id="password" placeholder="Password" required 
+                class="w-full p-4 rounded-2xl bg-slate-900/50 border border-slate-700 outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" />
+
+            <button type="submit" class="w-full p-4 mt-2 rounded-2xl bg-cyan-500 hover:bg-cyan-400 font-bold text-slate-950 shadow-lg shadow-cyan-900/20 transform hover:-translate-y-1 transition duration-300">
+                Login Now
+            </button>
+        </form>
+
+        <p class="mt-8 text-slate-400 text-sm">
+            Don't have an account? <a href="./signup.html" class="text-cyan-400 font-semibold hover:underline">Sign up</a>
+        </p>
+    </div>
+
+    <script src="../js/auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.style.opacity = "0";
+    document.body.style.transform = "scale(0.98)";
+    document.body.style.transition = "0.5s ease";
+
+    setTimeout(() => {
+        document.body.style.opacity = "1";
+        document.body.style.transform = "scale(1)";
+    }, 50);
+});
+</script>
+
+</body>
+</html>
